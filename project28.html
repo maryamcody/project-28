@@ -1,0 +1,70 @@
+ <html>
+    <head>
+        <style>
+            body {
+                background: #f0f4f8;
+                font-family: 'Segoe UI', Arial, sans-serif;
+                margin: 0;
+                padding: 0;
+            }
+            h2 {
+                text-align: center;
+                color: #2d3a4b;
+                margin-top: 30px;
+            }
+            #results {
+                background: #fff;
+                max-width: 400px;
+                margin: 40px auto;
+                padding: 30px 20px;
+                border-radius: 12px;
+                box-shadow: 0 4px 16px rgba(44,62,80,0.08);
+            }
+            #results p {
+                background: #e3eaf2;
+                color: #2d3a4b;
+                margin: 12px 0;
+                padding: 10px 16px;
+                border-radius: 6px;
+                font-size: 1.1em;
+                box-shadow: 0 1px 3px rgba(44,62,80,0.04);
+            }
+        </style>
+    </head>
+    <body>
+        <h2>Java async / await </h2>
+        <div id="results"></div>
+    
+        <script>
+           async function add(a,b) {
+            let response = await a+b;
+            display("Addition: " + response);
+           }
+           function display(some) {
+                const resultsDiv = document.getElementById("results");
+                const p = document.createElement("p");
+                p.innerText = some;
+                resultsDiv.appendChild(p);
+           }
+           add(5,20);
+
+           async function add2(a,b) {
+                let response = await a*b;
+                display("Multiplication: " + response);
+           }
+           add2(5,20);
+
+           async function add3(a,b) {
+                let response = await a-b;
+                display("Subtraction: " + response);
+           }
+           add3(5,20);
+
+           async function add4(a,b) {
+                let response = await a/b;
+                display("Division: " + response);
+           }
+           add4(5,20);
+        </script>
+    </body>
+</html>
